@@ -1,0 +1,364 @@
+:root {
+  --bg: #000;
+  --text: #fff;
+  --accent: #fff;
+  --secondary: #888;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+.auto-scroll-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.3s;
+}
+
+.auto-scroll-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+.cta-button {
+  background: #fff;
+  color: #000;
+  padding: 0.7rem 1.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: opacity 0.3s;
+}
+
+.hero-sequence {
+  height: 800vh; /* Control animation speed here */
+  position: relative;
+}
+
+.canvas-wrapper {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+  color: var(--secondary);
+}
+
+.scroll-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.text-overlay {
+  position: absolute;
+  text-align: center;
+}
+
+.text-overlay h1 {
+  font-size: 6rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+
+.text-overlay h2 {
+  font-size: 4rem;
+  font-weight: 800;
+}
+
+.text-overlay p {
+  font-size: 1.5rem;
+  color: var(--secondary);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--secondary);
+  font-size: 0.8rem;
+}
+
+.mouse-wheel {
+  width: 20px;
+  height: 35px;
+  border: 2px solid var(--secondary);
+  border-radius: 10px;
+  position: relative;
+}
+
+.mouse-wheel::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  background: var(--secondary);
+  transform: translateX(-50%);
+  border-radius: 2px;
+  animation: scroll-anim 2s infinite;
+}
+
+@keyframes scroll-anim {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 15px); }
+}
+
+.section {
+  padding: 10rem 3rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Features */
+.features-section {
+  background-color: #0a0a0a;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.feature-card {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  background: #111;
+  padding: 3rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.feature-card.reverse {
+  flex-direction: row-reverse;
+}
+
+.feature-content {
+  flex: 1;
+}
+
+.feature-content h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.feature-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4rem;
+  background: rgba(255,255,255,0.03);
+  height: 250px;
+  border-radius: 20px;
+}
+
+/* Compatibility */
+.compatibility-section {
+  text-align: center;
+}
+
+.exploded-view {
+  width: 100%;
+  max-width: 800px;
+  margin-top: 4rem;
+  filter: drop-shadow(0 20px 50px rgba(0,0,0,0.5));
+}
+
+/* Specs */
+.specs-table {
+  width: 100%;
+  max-width: 600px;
+  margin-top: 3rem;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.spec-label {
+  color: var(--secondary);
+}
+
+/* Social Proof */
+.testimonial-card {
+  background: #111;
+  padding: 4rem;
+  border-radius: 20px;
+  max-width: 800px;
+  position: relative;
+}
+
+.quote-mark {
+  font-size: 5rem;
+  color: rgba(255,255,255,0.05);
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+}
+
+/* Footer */
+.footer {
+  padding: 10rem 3rem;
+  text-align: center;
+  background: #000;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.amazon-badge {
+  color: #f90;
+  font-size: 0.8rem;
+  margin-top: 2rem;
+}
+
+.footer-links {
+  margin-top: 4rem;
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+}
+
+.footer-links a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .text-overlay h1 { 
+    font-size: clamp(2rem, 10vw, 3.5rem); 
+    letter-spacing: -1px;
+  }
+  .text-overlay h2 { 
+    font-size: clamp(1.5rem, 8vw, 2.5rem); 
+  }
+  .text-overlay p {
+    font-size: 1.1rem;
+    padding: 0 1rem;
+  }
+  .header { 
+    padding: 1rem; 
+  }
+  .logo {
+    font-size: 1.2rem;
+  }
+  .nav-links { 
+    display: none; 
+  }
+  .section {
+    padding: 5rem 1.5rem;
+  }
+  .feature-card { 
+    flex-direction: column !important; 
+    text-align: center; 
+    padding: 2rem; 
+    gap: 2rem;
+  }
+  .feature-visual {
+    height: 180px;
+    width: 100%;
+    font-size: 3rem;
+  }
+  .testimonial-card {
+    padding: 2.5rem 1.5rem;
+  }
+  .quote-mark {
+    font-size: 3rem;
+    top: 0.5rem;
+    left: 1rem;
+  }
+  .footer-links {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
